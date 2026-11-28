@@ -1,5 +1,12 @@
 # GlowByYou
 
+[![CI](https://github.com/hillaryessien18-droid/glambyyou/actions/workflows/ci.yml/badge.svg)](https://github.com/hillaryessien18-droid/glambyyou/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-db2777)](https://glambyyou-web.onrender.com)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Django](https://img.shields.io/badge/Django-REST-092E20?logo=django&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A full-stack beauty and skincare store: a Next.js storefront backed by a Django REST API, with JWT authentication, PostgreSQL, and one-click deployment to Render.
 
 ## Overview
@@ -217,6 +224,8 @@ npm run lint
 npm run build
 ```
 
+GitHub Actions runs all of these on every push and pull request to `main`.
+
 ## Security
 
 - **Authentication:** JWT through SimpleJWT. Access tokens last 30 minutes and refresh tokens 7 days (both configurable). Refresh tokens rotate, and the old one is blacklisted on rotation and on logout. Passwords are hashed with Django's PBKDF2 and checked by Django's password validators (minimum length, common-password and numeric-only checks, similarity to the user's details).
@@ -236,6 +245,13 @@ npm run build
 - End-to-end tests with Playwright, and CI with GitHub Actions
 - Product variants (shade, size) and per-variant stock
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ## Author
 
-**Hillary Essien** — [github.com/hillaryessien18-droid](https://github.com/hillaryessien18-droid)
+**Ubong Essien** — Full-stack developer (React · Django · AI), Lagos, Nigeria
+
+- GitHub: [@hillaryessien18-droid](https://github.com/hillaryessien18-droid)
+- Email: hillaryessien18@gmail.com
