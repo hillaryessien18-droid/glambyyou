@@ -5,6 +5,7 @@ same settings module works locally (via a .env file) and on Render.
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -164,6 +165,13 @@ REST_FRAMEWORK = {
         "auth": os.getenv("THROTTLE_AUTH", "10/minute"),
     },
 }
+
+# The test suite makes many requests from one client within seconds, which
+# would trip the rate limits above; relax them only while tests run.
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
+        scope: "10000/minute" for scope in REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]
+    }
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=int(os.getenv("JWT_ACCESS_MINUTES", "30"))),
